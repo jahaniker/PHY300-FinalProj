@@ -1,27 +1,29 @@
 import numpy as np
 
-
+#Rotation around Axis-1
 def lambda_1(angle):
-    
-    raise NotImplementedError("Complete the create_ellipsoid function.")
     # Coordinate transformation around axis 1
+    return np.array(
+        [1.0 ,0.0 , 0.0],
+        [0.0, np.cos(angle), np.sin(angle)],
+        [0.0, -np.sin(angle), np.cos(angle)]
+    )
 
-    # return ...
-
+#Rotation around Axis-3
 def lambda_3(angle):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
     # Coordinate transformation around axis 3
-
-
-    # return 
+    return np.array(
+        [np.cos(angle), np.sin(angle), 0.0],
+        [-np.sin(angle), np.cos(angle), 0.0],
+        [0.0 ,0.0 , 1.0]
+    )
 
 
 def euler_rotation_matrix(phi, theta, psi):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
     # Euler rotation matrix following Marion's 3-1-3 convention
     # Transforms vectors from the inertial frame to the body frame
 
-    # return 
+    return lambda_3(psi) * lambda_1(theta) * lambda_3(phi)
 
 
 def compute_rotation_matrices(angles):
