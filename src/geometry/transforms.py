@@ -26,4 +26,4 @@ def transform_mesh(mesh, lambda_matrix, position):
     Y_new = transformed_points[1].reshape(shape) #select the ys (row 1)
     Z_new = transformed_points[2].reshape(shape) #select the zs (row 2)
 
-    return X_new, Y_new, Z_new
+    return X_new, Y_new, Z_newG
