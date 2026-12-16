@@ -12,9 +12,9 @@ def euler_equations(angular_velocity, inertia, N):
     N1, N2, N3 = N
 
     #General Euler equations
-    dw1 = N1 + (I2 - I3) * w2 * w3
-    dw2 = N2 + (I3 - I1) * w3 * w1
-    dw3 = N3 + (I1 - I2) * w1 * w2
+    dw1 = (N1 + (I2 - I3) * w2 * w3) / I1
+    dw2 = (N2 + (I3 - I1) * w3 * w1) / I2
+    dw3 = (N3 + (I1 - I2) * w1 * w2) / I3
 
     #Return the time derivatives of the angular velocity
     return np.array([dw1, dw2, dw3])

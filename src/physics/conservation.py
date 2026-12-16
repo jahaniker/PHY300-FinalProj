@@ -2,60 +2,47 @@ import numpy as np
 from geometry.rotations import euler_rotation_matrix
 
 def translational_kinetic_energy(mass, velocity):
-
-    # return ...
+    return 0.5 * mass * np.dot(velocity, velocity)
 
 
 def rotational_kinetic_energy(inertia, angular_velocity):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
-    # return ...
+    return 0.5 * np.transpose(angular_velocity) @ inertia @ angular_velocity
 
 
 def total_kinetic_energy(mass, velocity, inertia, angular_velocity):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
+    T_trans = translational_kinetic_energy(mass, velocity)
+    T_rot = rotational_kinetic_energy(inertia, angular_velocity)
 
-    # ...
-
-    # return T_trans + T_rot
+    return T_trans + T_rot
 
 def mechanical_energy(kinetic_energy, potential_energy):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
-    # return ...
+    return kinetic_energy + potential_energy
 
 def linear_momentum(mass, velocity):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
-
-    # return ...
+    return mass * velocity
 
 def angular_momentum(inertia, angular_velocity):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
-
-    # return ...
+    return inertia @ angular_velocity
 
 
 def absolute_error(values, reference):
-
     return np.abs(values - reference)
 
 
 def relative_error(values, reference):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
+    if reference == 0:
+        raise ValueError("Reference value cannot be zero.")
 
-    # if reference == 0:
-    #     raise ValueError("Reference value cannot be zero.")
-
-    # return absolute_error(values, reference) / np.abs(reference)
+    return absolute_error(values, reference) / np.abs(reference)
 
 def angular_momentum_inertial(inertia, angular_velocity, lambda_matrix):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
+    # Compute angular momentum in the body frame
+    L_body = angular_momentum(inertia, angular_velocity)
 
-    # # Compute angular momentum in the body frame
-    # L_body = ...
+    # Transform angular momentum to the inertial frame
+    L_inertial = np.transpose(lambda_matrix) @ L_body
 
-    # # Transform angular momentum to the inertial frame
-    # L_inertial = ...
-
-    # return L_inertial
+    return L_inertial
 
 def vector_relative_error(values, reference):
 

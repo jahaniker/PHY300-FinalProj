@@ -19,11 +19,11 @@ def transform_mesh(mesh, lambda_matrix, position):
 
     # Add the center of mass position to obtain the coordinates
     # of each point relative to the origin of the inertial frame.
-    transformed_points = rotated_points + position
+    transformed_points = rotated_points + np.asarray(position).reshape(3, 1)
 
     # Restore the original grid structure
     X_new = transformed_points[0].reshape(shape) #select the xs (row 0)
     Y_new = transformed_points[1].reshape(shape) #select the ys (row 1)
     Z_new = transformed_points[2].reshape(shape) #select the zs (row 2)
 
-    return X_new, Y_new, Z_newG
+    return X_new, Y_new, Z_new

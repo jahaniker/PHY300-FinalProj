@@ -51,36 +51,43 @@ def collision_time(capsule1, capsule2,
                    body1, body2,
                    F1, F2, N1, N2,
                    dt, tol=1e-8, maxiter=100):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
+    # Initialize the time interval
+    t_low = 0.0
+    t_high = dt
 
-    # # Initialize the time interval
-    # t_low = 0.0
-    # t_high = dt
+    # Bisection method
+    for i in range(maxiter):
 
-    # # Bisection method
-    # for i in range(maxiter):
+        # Compute the midpoint
+        t_mid = 0.5 * (t_low + t_high)
 
-    #     # Compute the midpoint
-       
-    #     # Advance both bodies from their initial states
+        # Advance both bodies from their initial states
+        newState1 = advance_rigid_body(state1, body1.mass, body1.inertia, F1, N1, t_mid)
+        newState2 = advance_rigid_body(state2, body2.mass, body2.inertia, F2, N2, t_mid)
 
+        # Extract the center of mass positions
+        R1 =newState1[0:3]
+        R2 =newState2[0:3]
 
-    #     # Extract the center of mass positions
+        # Compute the rotation matrices
+        lambda1 = euler_rotation_matrix(*newState1[9:12])
+        lambda2 = euler_rotation_matrix(*newState2[9:12])
 
+        # Check for intersection at the midpoint
+        collision, d, P, Q = intersection_test(capsule1, capsule2, R1, R2, lambda1, lambda2)
 
-    #     # Compute the rotation matrices
+        # Update the time interval
+        if collision:
+            t_high = t_mid 
+        else:
+            t_low = t_mid  
 
+        # Check convergence
+        if t_high - t_low < tol:
+            break
 
-    #     # Check for intersection at the midpoint
-
-    #     # Update the time interval
-
-
-    #     # Check convergence
-  
-
-    # # Return the estimated collision time
-    # return t_high
+    # Return the estimated collision time
+    return t_high
 
 
 def collision_step(capsule1, capsule2,

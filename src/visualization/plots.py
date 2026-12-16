@@ -180,63 +180,62 @@ def plot_conservation_errors(results, output_dir):
 # -------------------------------------------
 
 def plot_global_convergence(results, output_dir):
-    raise NotImplementedError("Complete the create_ellipsoid function.")
-    # # Extract time steps and global errors
-    # dt_values = np.array(sorted(results.keys()))
+    # Extract time steps and global errors
+    dt_values = np.array(sorted(results.keys()))
 
-    # global_errors = np.array([
-    #     results[dt]["global_error"]
-    #     for dt in dt_values
-    # ])
+    global_errors = np.array([
+        results[dt]["global_error"]
+        for dt in dt_values
+    ])
 
-    # # Compute logarithms
-    # log_dt = ...
-    # log_errors = ...
+    # Compute logarithms
+    log_dt = np.log(dt_values)
+    log_errors = np.log(global_errors)
 
-    # # Linear regression to estimate the convergence order
-    # p, b = ...
+    # Linear regression to estimate the convergence order
+    p, b = np.polyfit(log_dt, log_errors, 1)
 
-    # # Compute the fitted curve
-    # fitted_errors = ...
+    # Compute the fitted curve
+    fitted_errors = np.exp(b) * dt_values**p
 
-    # # Compute the theoretical fourth-order curve
-    # theoretical_errors = ...
+    # Compute the theoretical fourth-order curve
+    theoretical_errors = global_errors[0] * (dt_values / dt_values[0])**4
 
-    # # Plot convergence results
-    # fig, ax = plt.subplots(figsize=(8, 6))
+    # Plot convergence results
+    fig, ax = plt.subplots(figsize=(8, 6))
 
-    # ax.loglog(
-    #     dt_values, global_errors, "o",
-    #     label="Numerical error"
-    # )
+    ax.loglog(
+        dt_values, global_errors, "o",
+        label="Numerical error"
+    )
 
-    # ax.loglog(
-    #     dt_values, fitted_errors, "--",
-    #     label=f"Linear fit (p = {p:.3f})"
-    # )
+    ax.loglog(
+        dt_values, fitted_errors, "--",
+        label=f"Linear fit (p = {p:.3f})"
+    )
 
-    # ax.loglog(
-    #     dt_values, theoretical_errors, ":",
-    #     label="Theoretical order (p = 4)"
-    # )
+    ax.loglog(
+        dt_values, theoretical_errors, ":",
+        label="Theoretical order (p = 4)"
+    )
 
-    # ax.set_xlabel("Time step (s)")
-    # ax.set_ylabel("Global error (rad/s)")
-    # ax.set_title("RK4 global convergence")
+    ax.set_xlabel("Time step (s)")
+    ax.set_ylabel("Global error (rad/s)")
+    ax.set_title("RK4 global convergence")
 
-    # ax.legend()
-    # ax.grid(True, which="both")
+    ax.legend()
+    ax.grid(True, which="both")
 
-    # fig.tight_layout()
+    fig.tight_layout()
 
-    # # Save the figure
-    # fig.savefig(
-    #     output_dir / "global_convergence.png",
-    #     dpi=300,
-    #     bbox_inches="tight"
-    # )
+    # Save the figure
+    fig.savefig(
+        output_dir / "global_convergence.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
 
-    # print("Estimated global convergence order:", p)
+    print("Estimated global convergence order:", p)
 
 
 # -------------------------------------------
