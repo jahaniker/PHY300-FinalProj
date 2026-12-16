@@ -27,7 +27,7 @@ The package versions are pinned in `requirements.txt`.
 Windows (PowerShell):
 
 ```powershell
-git clone TODO_REPOSITORY_URL PHY300_Final_Project
+git clone https://github.com/jahaniker/PHY300-FinalProj.git PHY300_Final_Project
 cd PHY300_Final_Project
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -102,6 +102,6 @@ src/
 
 - **Name:** Iker Jahangir
 - **Course:** PHY 300, DigiPen Institute of Technology Europe–Bilbao
-- **Repository:** TODO_REPOSITORY_URL
+- **Repository:** https://github.com/jahaniker/PHY300-FinalProj.git
 
 The project is based on the starter template supplied with the course.
